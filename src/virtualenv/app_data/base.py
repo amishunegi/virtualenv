@@ -1,12 +1,8 @@
 """Application data stored by virtualenv."""
-
 from __future__ import annotations
-
 from abc import ABC, abstractmethod
 from contextlib import contextmanager
-
 from virtualenv.info import IS_ZIPAPP
-
 
 class AppData(ABC):
     """Abstract storage interface for the virtualenv application."""
@@ -14,83 +10,76 @@ class AppData(ABC):
     @abstractmethod
     def close(self):
         """Called before virtualenv exits."""
+        pass
 
     @abstractmethod
     def reset(self):
         """Called when the user passes in the reset app data."""
+        pass
 
     @abstractmethod
     def py_info(self, path):
-        raise NotImplementedError
+        pass
 
     @abstractmethod
     def py_info_clear(self):
-        raise NotImplementedError
+        pass
 
     @property
     def can_update(self):
-        raise NotImplementedError
+        pass
 
     @abstractmethod
     def embed_update_log(self, distribution, for_py_version):
-        raise NotImplementedError
+        pass
 
     @property
     def house(self):
-        raise NotImplementedError
+        pass
 
     @property
     def transient(self):
-        raise NotImplementedError
+        pass
 
     @abstractmethod
     def wheel_image(self, for_py_version, name):
-        raise NotImplementedError
+        pass
 
     @contextmanager
     def ensure_extracted(self, path, to_folder=None):
         """Some paths might be within the zipapp, unzip these to a path on the disk."""
-        if IS_ZIPAPP:
-            with self.extract(path, to_folder) as result:
-                yield result
-        else:
-            yield path
+        pass
 
     @abstractmethod
     @contextmanager
     def extract(self, path, to_folder):
-        raise NotImplementedError
+        pass
 
     @abstractmethod
     @contextmanager
     def locked(self, path):
-        raise NotImplementedError
-
+        pass
 
 class ContentStore(ABC):
+
     @abstractmethod
     def exists(self):
-        raise NotImplementedError
+        pass
 
     @abstractmethod
     def read(self):
-        raise NotImplementedError
+        pass
 
     @abstractmethod
     def write(self, content):
-        raise NotImplementedError
+        pass
 
     @abstractmethod
     def remove(self):
-        raise NotImplementedError
+        pass
 
     @abstractmethod
     @contextmanager
     def locked(self):
         pass
-
-
-__all__ = [
-    "AppData",
-    "ContentStore",
-]
+__all__ = ['AppData', 'ContentStore']
